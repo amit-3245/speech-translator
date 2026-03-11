@@ -2,16 +2,26 @@
 <html>
 <head>
 
-<title>Speech Translator</title>
+<title>AI Speech Translator</title>
+
 <link rel="stylesheet" href="/static/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-<h1>🎤 Speech Translator</h1>
+<div class="card">
+
+<h1>🎤 AI Speech Translator</h1>
+
+<p class="subtitle">Speech Recognition & Translation using Whisper</p>
+
+<div class="controls">
 
 <select id="targetLanguage">
 <option value="en">English</option>
@@ -19,37 +29,44 @@
 <option value="es">Spanish</option>
 <option value="fr">French</option>
 <option value="de">German</option>
-<option value="zh">Chinese</option>
 </select>
 
 <input type="file" id="audioFile">
 
+</div>
+
 <div class="buttons">
 
-<button onclick="uploadAudio()">Upload Audio</button>
+<button onclick="uploadAudio()">Upload</button>
 
-<button onclick="startRecording()">Start Recording</button>
+<button class="record" onclick="startRecording()">🎙 Start</button>
 
-<button onclick="stopRecording()">Stop Recording</button>
+<button class="stop" onclick="stopRecording()">⏹ Stop</button>
 
-<button onclick="downloadText()">Download Text</button>
-
-<button onclick="toggleDarkMode()">Dark Mode</button>
+<button onclick="downloadText()">Download</button>
 
 </div>
 
 <div class="loader" id="loader"></div>
 
-<div class="result">
+<div class="results">
 
+<div class="box">
 <h3>Transcription</h3>
 <p id="transcription"></p>
+</div>
 
-<h3>Detected Language</h3>
+<div class="box">
+<h3>Language</h3>
 <p id="language"></p>
+</div>
 
+<div class="box">
 <h3>Translation</h3>
 <p id="translation"></p>
+</div>
+
+</div>
 
 </div>
 
