@@ -5,34 +5,17 @@ import uuid
 
 app = Flask(__name__)
 
-# -------------------------------
-# Configuration
-# -------------------------------
-
 UPLOAD_FOLDER = "uploads"
 ALLOWED_EXTENSIONS = {"wav", "mp3", "m4a", "webm"}
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-# -------------------------------
-# Load Whisper Model
-# -------------------------------
-
 print("Loading Whisper Model...")
-model = whisper.load_model("tiny")   # best for low RAM
+model = whisper.load_model("tiny")   
 print("Model Loaded Successfully!")
-
-# -------------------------------
-# Helper Function
-# -------------------------------
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
-
-
-# -------------------------------
-# Routes
-# -------------------------------
 
 @app.route("/")
 def home():
@@ -88,11 +71,6 @@ def transcribe():
             "error": "Failed to process audio",
             "details": str(e)
         }), 500
-
-
-# -------------------------------
 # Run App
-# -------------------------------
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=7860)
